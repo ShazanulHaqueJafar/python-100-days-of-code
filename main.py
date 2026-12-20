@@ -738,26 +738,204 @@
 #     print("Description:", article["description"] or "No Description Available.")
 
 
-##my api key:: f0c9f648afa1459287732710ad137dbb
+##generators(it helps to generate value on the fly)
+# def my_generators():
+#     for i in range(50000):
+#         yield i
+# gen=my_generators()
+# for j in gen:
+#     print(j)
+
+
+##function catching in python(it helps to memoize the data so taht it can be used without computation)
+# from functools import lru_cache
+# import time
+
+# @lru_cache(maxsize=None)
+# def fx(n):
+#     time.sleep(5)
+#     return n*5
+
+# print(fx(20))
+# print("done for 20")
+# print(fx(10))
+# print("done for 10")
+# print(fx(20))
+# print("done for 30")
+# print(fx(20))
+# print("done for 20")
+# print(fx(20))
+# print("done for 10")
+# print(fx(60))
+# print("done for 60")
+
+# import requests
+# import json
+# query=input("what type of news are you interested in it: ?")
+# url="https://newsapi.org/v2/everything?q={query}&from=2026-11-18&sortBy=publishedAt&apiKey=f0c9f648afa1459287732710ad137dbb"
+# r=requests.get(url)
+# news=json.loads(r.text)
+# # print(news,type(news))
+# for article in news["articles"]:
+#     print(article["title"])
+#     print(article["description"])
+#     print("-------------------------------------")
+
+##to explore more go to news.api,,,documentation (customisation)or (everything)
+
+##drink water reminding app
+
+##regular expression
+# import re
+
+# pattern="bowl"
+# text='''Cricket is a bat-and-ball game that is played between two teams of eleven players on a field, at the centre of which is a 22-yard (20-metre; 66-foot) pitch with a wicket at each end, each comprising two bails,Wricket,Tricket,Mricket (small sticks) balanced on three stumps. Two players from the batting team, the striker and nonstriker, stand in front of either wicket holding bats, while one player from the fielding team, the bowler, bowls the ball toward the striker's wicket from the opposite end of the pitch. The striker's goal is to hit the bowled ball with the bat and then switch places with the nonstriker, with the batting team scoring one run for each of these swaps. Runs are also scored when the ball reaches the boundary of the field or when the ball is bowled illegally.'''
+# match=re.search(pattern,text)
+# print(match)
+##re.search tells whether there is 'pattern' in the 'text' provided,and stops after first match
+
+# p=r"[A-Z]+ricket"
+# t='''Cricket is a bat-and-ball game that is played between two teams of eleven players on a field, at the centre of which is a 22-yard (20-metre; 66-foot) pitch with a wicket at each end, each comprising two bails,Wricket,Tricket,Mricket (small sticks) balanced on three stumps. Two players from the batting team, the striker and nonstriker, stand in front of either wicket holding bats, while one player from the fielding team, the bowler, bowls the ball toward the striker's wicket from the opposite end of the pitch. The striker's goal is to hit the bowled ball with the bat and then switch places with the nonstriker, with the batting team scoring one run for each of these swaps. Runs are also scored when the ball reaches the boundary of the field or when the ball is bowled illegally.'''
+# m=re.finditer(p,t)
+# for match in m:
+#     print(match.span())
+#     print(match)
+#its type is tuple
+
+
+##asyncio:helps to work 2 to 3 functions together
+# import time
+# import asyncio
+# import requests
+
+# async def function1():
+#     URL = "https://instagram.com/favicon.ico"
+#     response = requests.get(URL)
+#     open("instagram. ico", "wb").write(response.content)
+#     print("func 1")
+
+
+# async def function2():
+#     URL = "https://instagram2.com/favicon.ico"
+#     response = requests.get(URL)
+#     open("instagram. ico", "wb").write(response.content)
+#     print("func 2")
+
+# async def function3():
+#     URL = "https://instagram3.com/favicon.ico"
+#     response = requests.get(URL)
+#     open("instagram. ico", "wb").write(response.content)
+#     print("func 3")
+
+# async def main():
+#     L=await asyncio.gather(
+#         function1(),
+#         function2(),
+#         function3(),
+#     )
+
+#     print(L)
+
+
+##multithreading:run multiple function simutaneously
+# import threading
+# import time
+# from concurrent.futures import ThreadPoolExecutor
+# def fun(seconds):
+#     print(f"Sleeping for {seconds} seconds")
+#     time.sleep(seconds)
+
+# time1=time.perf_counter()
+# #normal code
+# fun(4)
+# fun(2)
+# fun(1)
+# time2=time.perf_counter()
+# print(time2-time1)
+
+
+# #code using threads
+# time3=time.perf_counter()
+# t1=threading.Thread(target=fun,args=[4])
+# t2=threading.Thread(target=fun,args=[2])
+# t3=threading.Thread(target=fun,args=[1])
+# t1.start()
+# t3.start()
+# t2.start()
+# time4=time.perf_counter()
+# print(time4-time3)
+
+# def poolingDemo():
+#     with ThreadPoolExecutor() as executor:
+#         future1 = executor.submit(fun, 3)
+#         future2 = executor.submit(fun, 2)
+#         future3 = executor.submit(fun, 4)
+#         print(future1.result())
+#         print(future2.result())
+#         print(future3.result())
+#         l = [3, 5, 1, 2]
+#         results = executor.map(fun, l)
+#         for result in results:
+#           print(result)
+
+# poolingDemo()
+
+##multiprocessing:download random pic from online 
+
+# import multiprocessing
+# import requests
+# import os
+# if not os.path.exists("files"):
+#     os.mkdir("files")
+# else:
+#     pass
+# def downloadfile(url,name):
+#     response =requests.get(url)
+#     open(f"files/file{name}.jpg","wb").write(response.content)
+
+
+# url="https://picsum.photos/2000/3000"
+# for i in range(5):
+#     downloadfile(url,i)
+
+# import concurrent.futures
+# import requests
+# def downloadfile(url,name):
+#     response =requests.get(url)
+#     open(f"files/file{name}.jpg","wb").write(response.content)
+# url="https://picsum.photos/2000/3000"
+# with concurrent.futures.ProcessPoolExecutor( ) as executor:
+#     l1 = [url for i in range(5)]
+#     l2 = [i for i in range(5)]
+#     results = executor.map(downloadfile, l1, l2)
+#     for r in results:
+#         print(r)
+
+
+##water drinking reminder
+# import time
+# from plyer import notification
+
+# time_hour=float(input("set the hours after you want to drink water: "))
+# while(True):
+#     time.sleep(time_hour + 3600)
+#     notification.notify(title="water",
+#                         message="you should drink water",
+#                         timeout=60)
+
+
+# for i in range(1,6):
+#     print("*"*i)
 
 
 
 
-##generators
-def my_generator():
-    for i in range(5):
-        yield i
 
-gen=my_generator()
-print(next(gen))
-print(next(gen))
-print(next(gen))
-print(next(gen))
-print(next(gen))
-print(next(gen))
-# print(next(gen))
-# print(next(gen))
-# print(next(gen))
+
+
+
+
+
 
 
 
